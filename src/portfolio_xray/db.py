@@ -28,10 +28,11 @@ def add_holding(conn, holding):
     )   
     
     conn.commit()  
+    return cursor.lastrowid
 
-    return holding.id
+    
 
-def get_holdings(conn):
+def get_holdings(conn) -> pd.DataFrame:
     return pd.read_sql_query("SELECT * FROM holdings", conn)    
 
 def delete_holding(conn, holding):
