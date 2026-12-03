@@ -28,7 +28,6 @@ def add_holding(conn, holding):
     )   
     
     conn.commit()  
-    return cursor.lastrowid
 
     
 

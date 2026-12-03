@@ -3,7 +3,7 @@ from datetime import date
 from portfolio_xray.db import connect, init_db, add_holding, delete_holding, get_holdings
 from portfolio_xray.models import Holding
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(prog="portfolio_xray")
 
     parser.add_argument("--db", default="portfolio.db")
@@ -27,14 +27,13 @@ def main():
     # list_holdings.add_argument("--sort", choices=["ticker", "quantity", "buy_price", "buy_date"], help="Sort by a specific column")
     # TODO: --sort not implemented yet
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     conn = connect(args.db)
     init_db(conn)
 
     if args.command == "add":
         holding = Holding(ticker=args.ticker, quantity=args.quantity, buy_price=args.buy_price, buy_date=args.buy_date)
-        add_holding(conn, holding)
         print(f"Holding added: {holding}, id: {add_holding(conn, holding)}")
 
     
