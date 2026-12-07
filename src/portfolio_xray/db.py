@@ -34,11 +34,12 @@ def add_holding(conn, holding):
 def get_holdings(conn) -> pd.DataFrame:
     return pd.read_sql_query("SELECT * FROM holdings", conn)    
 
-def delete_holding(conn, holding):
+def delete_holding(conn, holding) -> bool:
 
     cursor = conn.execute("DELETE FROM holdings WHERE id = ?", (holding.id,))
     conn.commit()
     return cursor.rowcount > 0
+
 
 
 

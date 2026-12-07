@@ -2,6 +2,8 @@ import argparse
 from datetime import date
 from portfolio_xray.db import connect, init_db, add_holding, delete_holding, get_holdings
 from portfolio_xray.models import Holding
+from portfolio_xray import market_data
+from portfolio_xray.analysis import portfolio_sector_weights, compare_sectors
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="portfolio_xray")
@@ -26,6 +28,9 @@ def main(argv=None):
     list_holdings = subparsers.add_parser("list", help="List all holdings")
     # list_holdings.add_argument("--sort", choices=["ticker", "quantity", "buy_price", "buy_date"], help="Sort by a specific column")
     # TODO: --sort not implemented yet
+
+    # subparser sectors
+    subparsers.add_parser("sectors", help="Compare portfolio sector weights with the S&P 500")
 
     args = parser.parse_args(argv)
 
@@ -53,6 +58,19 @@ def main(argv=None):
             print("You currently have no stocks in your database")
         else:
             print(holdings_list)
+
+    elif args.command == "sectors":
+        holdings = get_holdings(conn)
+        if holdings.empty:
+            print("You currently have no stocks in your database")
+            return
+        tickers = holdings["ticker"].unique().tolist()
+        sectors = {t: market_data.get_sector(t) for t in tickers}
+        prices = market_data.get_current_prices(tickers)
+        weights = portfolio_sector_weights(holdings, sectors, prices)
+        result = compare_sectors(weights, market_data.get_sp500_sector_weights())
+        print("Sector weights in % (portfolio vs S&P 500):")
+        print((result * 100).round(1).to_string())
 
 
 if __name__ == "__main__":
