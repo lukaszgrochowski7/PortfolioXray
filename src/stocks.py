@@ -9,4 +9,3 @@ def get_industry(ticker: str) -> tuple[str, str]:
     return sector, industry
 
 
-print(get_industry("AAPL"))

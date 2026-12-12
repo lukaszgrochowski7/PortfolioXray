@@ -15,3 +15,10 @@ def portfolio_sector_weights(holdings: pd.DataFrame, sectors: dict, prices: dict
     return by_sector / by_sector.sum()
 
 
+def comp_stock_sector(ticker: str) -> float:
+    current_price = download_price(ticker)
+    
+    avg_price_buy = sum_price(ticker)
+
+    perform = ((current_price - avg_price_buy)/avg_price_buy) * 100  
+    

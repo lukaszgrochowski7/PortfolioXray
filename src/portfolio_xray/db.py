@@ -41,6 +41,12 @@ def delete_holding(conn, holding) -> bool:
     return cursor.rowcount > 0
 
 
+def check_holding(conn, ticker):
+    cursor = conn.execute("SELECT * FROM holdings WHERE ticker = ?"(ticker))
+    conn.commit()
+    
+
+
 
 
     
